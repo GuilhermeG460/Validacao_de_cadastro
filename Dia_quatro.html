@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dia quatro</title>
+</head>
+
+<body>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 40px;
+    }
+
+    input {
+      display: block;
+      width: 300px;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    button {
+      width: 300px;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    #msg {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+  <form onsubmit="cadastro(event)">
+    <input type="text" id="nome" placeholder="Nome" required>
+    <input type="text" id="email" placeholder="Email" required>
+    <input type="text" id="endereco" placeholder="Endereço" required>
+    <input type="number" id="idade" placeholder="Idade" min="0" max="120" required>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <p id="msg"></p>
+
+  <script>
+
+    function cadastro(event) {
+      event.preventDefault();
+
+      let addNome = document.getElementById("nome").value
+      let addEmail = document.getElementById("email").value
+      let addEndereco = document.getElementById("endereco").value
+      let idadeText = document.getElementById("idade").value
+      let addMsg = document.getElementById("msg")
+
+
+      if (addNome === "" || addEmail === "" || addEndereco === "" || idadeText === "") {
+        addMsg.innerText = "Complete os campos"
+
+        return;
+      }
+
+      let addIdade = Number(idadeText);
+
+      if (isNaN(addIdade) || addIdade < 0 || addIdade > 120) {
+        addMsg.innerText = "Idade inválida";
+        return;
+      }
+
+      if (addIdade <= 17) {
+        addMsg.innerText = "Você é menor de idade";
+        return;
+      }
+
+      addMsg.innerText = "Cadastro realizado com sucesso!"
+
+      document.getElementById("nome").value = ""
+      document.getElementById("email").value = ""
+      document.getElementById("endereco").value = ""
+      document.getElementById("idade").value = ""
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>
